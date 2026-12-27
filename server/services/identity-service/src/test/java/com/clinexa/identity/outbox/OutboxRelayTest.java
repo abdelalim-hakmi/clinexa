@@ -55,7 +55,10 @@ import tools.jackson.databind.json.JsonMapper;
  */
 @SpringBootTest(properties = { "spring.cloud.config.enabled=false", "eureka.client.enabled=false",
 		"spring.config.import=file:../../platform/config-server/src/main/resources/configurations/identity-service.yml",
-		"clinexa.outbox.relay.enabled=true", "clinexa.outbox.relay.period=PT1H" })
+		"clinexa.outbox.relay.enabled=true", "clinexa.outbox.relay.period=PT1H",
+		// The first scheduled run is immediate by default: it would claim the rows while the test
+		// calls drain() itself, which then skips the locked rows and publishes nothing.
+		"clinexa.outbox.relay.initial-delay=PT1H" })
 @Import({ IdentityContainers.class, OutboxRelayTest.KafkaContainerConfig.class })
 class OutboxRelayTest {
 

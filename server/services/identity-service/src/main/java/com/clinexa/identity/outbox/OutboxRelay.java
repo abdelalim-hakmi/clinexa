@@ -63,7 +63,8 @@ public class OutboxRelay {
 		this.timeout = timeout;
 	}
 
-	@Scheduled(fixedDelayString = "${clinexa.outbox.relay.period:PT2S}")
+	@Scheduled(initialDelayString = "${clinexa.outbox.relay.initial-delay:PT0S}",
+			fixedDelayString = "${clinexa.outbox.relay.period:PT2S}")
 	@Transactional
 	public void drain() {
 		List<OutboundEvent> batch = this.outbox.claimToPublish(this.batchSize);
